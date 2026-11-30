@@ -13,7 +13,7 @@ Painéis da Polo Residencial alimentados pelo Vista CRM no BigQuery (`vistaproce
 
 - **Endereço:** https://polo.creativeimob.app/ranking (mesma senha do dashboard; na TV a senha fica salva no aparelho).
 - **Layout:** Opção 1, Pódio Noir (escolhida pelo cliente): top 3 em pódio com taças ouro/prata/bronze, do 4º ao 10º em lista à direita, setas de posição e diferença vs. os mesmos dias do mês anterior.
-- **Sem filtros:** gira sozinho entre **Leads → Visitas → Vendas a cada 60 s** (pedido do cliente em 04/11/2026), sempre no **mês atual até ontem**. Palco 1920×1080 que se ajusta a qualquer TV, sem rolagem; duplo clique ou tecla F = tela cheia; o cursor some depois de 3 s parado. Recarrega os dados a cada 30 min.
+- **Controles (pedido do cliente em 30/11/2026):** gira sozinho entre **Leads → Visitas → Vendas a cada 30 s**; clicar numa métrica mostra ela e reinicia os 30 s a partir dela. Seletor discreto **Anual | Mensal** (padrão Anual) escolhe o período (ano até ontem, sem comparação; ou mês atual até ontem vs. mesmos dias do mês anterior) e não mexe na contagem. Palco 1920×1080 que se ajusta a qualquer TV, sem rolagem; duplo clique ou tecla F = tela cheia; o cursor some depois de 3 s parado. Recarrega os dados a cada 30 min.
 - **Fotos:** as reais do Vista (`vista_usuarios.foto`, vêm nos dados como linhas `_foto`); sem foto, mostra as iniciais.
 - **Dados:** `sql/ranking-tv.sql` → `tools/cifrar.py` → `docs/ranking/data.enc.json`, na mesma rotina diária das 06:37.
 

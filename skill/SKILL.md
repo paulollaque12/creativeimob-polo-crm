@@ -138,6 +138,7 @@ Filtros globais no cabeçalho (datas mínimas 01/01/2026): Período (duas datas 
 5. Agenciamentos/Placas sem validação com o Power BI; base com só 2 imóveis com placa; estoque de 11 mil imóveis inclui imóveis de terceiros (status "Vendido/Alugado Terceiros").
 6. Página Metas não feita. Site com senha publicado em polo.creativeimob.app (dashboard) e /ranking (TV), com rotina diária às 06:37.
 7. Os artefatos ao vivo (conector) podem ficar carregando sem fim com o cubo grande; se o usuário quiser voltar a eles, trocar por consultas agregadas por aba (como `sql/ranking-tv.sql`).
+8. **Carga do Vista parada** (visto em 30/11/2026): leads e atendimento só até 04/11, venda até 02/11; a rotina publica com "AVISO: leads só até …" e notifica. Os números do painel não mudam até a carga voltar.
 
 ## Como trabalhar
 1. Antes de mexer: anexar o repo com `add_repo` (push), clonar raso, editar em `fonte/`/`sql/`, rodar `python3 tools/montar.py`, testar `docs/` localmente, mudar o comentário de versão `<!-- vAAAA-MM-DDx ... -->` em `fonte/painel-ui.html` e dar push (só depois de conferir que a senha não está em nenhum arquivo). Para os artefatos antigos: ler a versão publicada com `Artifact` action `read` antes de republicar.
