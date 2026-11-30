@@ -23,6 +23,6 @@ Dados: de 01/01/2026 até D-1 (ontem, horário de São Paulo). Em qualquer falha
 
 Se mudar alguma fonte (`fonte/`, `sql/`), rodar antes `python3 tools/montar.py` e commitar também `docs/index.html` e `docs/ranking/index.html`.
 
-**Ranking da TV:** Pódio com os 10 primeiros do mês atual (até ontem), girando sozinho entre Leads, Visitas e Vendas a cada 60 s, com as fotos dos corretores cadastradas no Vista (a TV carrega as fotos direto do CDN do Vista).
+**Ranking da TV:** Pódio com os 10 primeiros do ano ou do mês atual (até ontem), girando sozinho entre Leads, Visitas e Vendas a cada 30 s (clicar numa métrica mostra ela e reinicia os 30 s a partir dela), com seletor manual Anual | Mensal (padrão Anual) que não mexe na contagem, com as fotos dos corretores cadastradas no Vista (a TV carrega as fotos direto do CDN do Vista).
 
 Regras: nunca gravar a senha em arquivo, commit ou mensagem; nunca commitar resultados em claro; LGPD: o painel só usa códigos e agregados.

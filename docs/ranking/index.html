@@ -11,7 +11,7 @@
 <body>
 <title>Ranking Polo TV</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- v2026-11-04a TV: só Pódio, gira Leads/Visitas/Vendas a cada 60 s, mês atual, fotos do Vista -->
+<!-- v2026-11-30a TV: só Pódio, gira Leads/Visitas/Vendas a cada 30 s (clique escolhe e reinicia a contagem), seletor Anual|Mensal (padrão Anual), fotos do Vista -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600&display=swap">
@@ -52,9 +52,15 @@ button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 #stage .st{animation:entra .7s ease both}
 @keyframes entra{from{opacity:0}to{opacity:1}}
 .rot{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #262628;border-radius:999px}
-.rot span{position:relative;overflow:hidden;padding:13px 24px;border-radius:999px;font:600 18px/1 var(--man);color:#77736e}
-.rot span.on{background:#f2f0ed;color:#0b0b0c}
-.rot span.on i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);animation:corre var(--dur,60s) linear both}
+.rot button{all:unset;cursor:pointer;position:relative;overflow:hidden;padding:13px 24px;border-radius:999px;font:600 18px/1 var(--man);color:#77736e}
+.rot button:hover:not(.on){color:#f2f0ed}
+.rot button.on{background:#f2f0ed;color:#0b0b0c}
+.rot button.on i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);animation:corre var(--dur,60s) linear both}
+.per{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid #1f1f21;border-radius:999px}
+.per button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font:600 14px/1 var(--man);letter-spacing:.08em;color:#5f5b57}
+.per button:hover:not(.on){color:#b8b4ae}
+.per button.on{background:#1d1d1f;color:#d8d5d0;box-shadow:inset 0 0 0 1px #2e2e31}
+.rot button:focus-visible,.per button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 @keyframes corre{from{width:0}to{width:100%}}
 body.ocioso{cursor:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -321,9 +327,11 @@ var MT = [
 ];
 var PER = [{ k: 'ano', n: 'Anual' }, { k: 'mes', n: 'Mensal' }, { k: 'sem', n: 'Semanal' }];
 var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-// Pedido do cliente (04/11/2026): sem filtros; mês atual; gira sozinho entre Leads, Visitas e Vendas a cada 60 s
-var ROT = ['leads', 'vis', 'vend'], ROT_MS = 60000;
-var S = { o: 1, mt: ROT[0], p: 'mes' };
+// Pedido do cliente (30/11/2026): gira sozinho entre Leads, Visitas e Vendas a cada 30 s; clicar numa métrica
+// mostra ela e reinicia os 30 s a partir dela. Seletor Anual|Mensal (padrão Anual) é manual e não mexe na contagem.
+var ROT = ['leads', 'vis', 'vend'], ROT_MS = 30000, PER_TV = ['ano', 'mes'];
+var S = { o: 1, mt: ROT[0], p: 'ano' };
+var tIni = Date.now(), tRot = null;
 var AG = null, QUANDO = null;
 var $ = function (s) { return document.querySelector(s); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -419,7 +427,8 @@ function op1(D) {
     '<header style="display:flex;align-items:center;justify-content:space-between;gap:40px">' +
       '<div style="display:flex;align-items:center;gap:22px">' + mono(56, 14, 15) + '<div style="display:flex;flex-direction:column;gap:6px"><div style="font:600 14px/1 var(--sora);letter-spacing:.26em;color:#8f8b86">POLO RESIDENCIAL</div><h1 style="margin:0;font:600 44px/1 var(--sora);letter-spacing:-.02em">Top Corretores</h1></div></div>' +
       '<div style="display:flex;align-items:center;gap:24px">' +
-        '<div class="rot" aria-label="Métricas em rotação">' + ROT.map(function (k) { var m = MT.filter(function (x) { return x.k === k; })[0]; return '<span class="' + (k === S.mt ? 'on' : '') + '">' + m.n + (k === S.mt ? '<i style="--dur:' + ROT_MS + 'ms"></i>' : '') + '</span>'; }).join('') + '</div>' +
+        '<div class="per" role="group" aria-label="Período">' + PER_TV.map(function (k) { var p = PER.filter(function (x) { return x.k === k; })[0]; return '<button type="button" data-p="' + k + '" class="' + (k === S.p ? 'on' : '') + '" aria-pressed="' + (k === S.p) + '">' + p.n + '</button>'; }).join('') + '</div>' +
+        '<div class="rot" role="group" aria-label="Métricas em rotação">' + ROT.map(function (k) { var m = MT.filter(function (x) { return x.k === k; })[0]; return '<button type="button" data-mt="' + k + '" class="' + (k === S.mt ? 'on' : '') + '" aria-pressed="' + (k === S.mt) + '">' + m.n + (k === S.mt ? '<i style="--dur:' + ROT_MS + 'ms;animation-delay:-' + Math.min(ROT_MS, Date.now() - tIni) + 'ms"></i>' : '') + '</button>'; }).join('') + '</div>' +
       '</div></header>' +
     (it.length ? '<main style="flex:1;display:grid;grid-template-columns:1040px minmax(0,1fr);gap:72px;min-height:0">' +
       '<section aria-label="Pódio" style="display:flex;flex-direction:column;min-width:0"><div style="display:flex;align-items:baseline;gap:18px;margin-bottom:auto"><span style="font:600 22px/1 var(--sora)">' + mt.t + '</span><span style="font:500 18px/1 var(--man);color:#8f8b86">' + esc(P.titulo) + ' · ' + esc(P.faixa) + '</span></div>' +
@@ -442,19 +451,28 @@ function escalar() {
 }
 addEventListener('resize', escalar);
 document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('full', !!document.fullscreenElement); setTimeout(escalar, 50); });
-$('#stage').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.retry) carregar(true); });
+$('#stage').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.retry) carregar(true);
+  else if (b.dataset.mt) { S.mt = b.dataset.mt; agendar(); render(); }   // reinicia os 30 s a partir da métrica clicada
+  else if (b.dataset.p && b.dataset.p !== S.p) { S.p = b.dataset.p; render(); }   // período: não mexe na contagem
+});
 // Tela cheia: duplo clique ou tecla F (F11 do navegador também serve)
 function telaCheia() {
   var el = document.documentElement;
   if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen().catch(function () {}); return; }
   if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
 }
-document.addEventListener('dblclick', telaCheia);
+document.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) telaCheia(); });
 document.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.target.closest('input')) telaCheia(); });
 // Esconde o cursor depois de 3 s parado
 var tc; document.addEventListener('mousemove', function () { document.body.classList.remove('ocioso'); clearTimeout(tc); tc = setTimeout(function () { document.body.classList.add('ocioso'); }, 3000); });
 // Rotação das métricas
-setInterval(function () { if (!AG) return; S.mt = ROT[(ROT.indexOf(S.mt) + 1) % ROT.length]; render(); }, ROT_MS);
+function agendar() {
+  clearTimeout(tRot); tIni = Date.now();
+  tRot = setTimeout(function () { if (AG) S.mt = ROT[(ROT.indexOf(S.mt) + 1) % ROT.length]; agendar(); render(); }, ROT_MS);
+}
+agendar();
 
 /* ---------- dados ---------- */
 function telaMsg(t, p, botao) {
